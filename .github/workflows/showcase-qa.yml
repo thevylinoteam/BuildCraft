@@ -1,0 +1,22 @@
+name: BuildCraft demo quality gate
+on:
+  push:
+    branches: ['vylino/**', main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  showcase:
+    runs-on: ubuntu-latest
+    env:
+      VITE_BUILDCRAFT_DEMO: "true"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --include=optional
+      - run: npm run build
+      - run: npx vitest run src/showcase/model.test.js
+      - run: test -f dist/index.html && test -f dist/_redirects && test -f dist/_headers && grep -q noindex dist/index.html

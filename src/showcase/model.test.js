@@ -1,0 +1,3 @@
+import { describe,it,expect } from 'vitest';
+import { seed,metrics,authenticate,roles } from './model';
+describe('BuildCraft demo data',()=>{it('has coherent project and task references',()=>{const d=seed();expect(d.tasks.every(t=>d.projects.some(p=>p.id===t.projectId))).toBe(true);expect(metrics(d).active).toBe(2);expect(metrics(d).open).toBe(2);expect(metrics(d).budget).toBe(1395000);});it('accepts fictional roles only',()=>{expect(authenticate(roles.manager.email,roles.manager.password)).toBe('manager');expect(authenticate(roles.client.email,roles.client.password)).toBe('client');expect(authenticate('x@example.com','wrong')).toBeNull();});it('seeds fresh independent data',()=>{const a=seed();a.projects[0].progress=0;expect(seed().projects[0].progress).toBe(61);});});
