@@ -1,0 +1,7 @@
+# BuildCraft UX contract
+
+Scope: browser-local demo only. Source: SHOWCASE_QA.md, src/showcase/model.js and Showcase.jsx. Manager can create/edit fictional projects, tasks and lead stages; client sees only sample Riverside project read-only. This is not production authentication. No real email, payment or backend. English/GBP; existing date input uses platform calendar.
+
+Visual owner: DESIGN.md mirrors runtime CSS variables in src/showcase/showcase.css. Shared primitives: SearchField, ResetDialog, Brand, native labelled fields, buttons and progress. Native select/date controls remain platform-owned. Local synchronous forms retain native constraint validation for this scoped visual revision; authored validation is a future hardening item. Search is transient local state, clears immediately and restores input focus. Project and task forms remain inline and return to the list after save. Reset uses native modal dialog, Cancel first, restores sample records only on confirmation. Session role stored in sessionStorage, fictional data in localStorage; storage failure warning is visible. Multi-tab conflict protection not implemented. No real permissions are implied.
+
+Verification: npm ci --include=optional, npm run build, focused model tests and deployment asset checks. Browser QA still required for keyboard, modal focus, responsive, role flows and form states. No WCAG conformance claim. Strict premium audit and DESIGN.md lint not executed in this remote-only workflow.
